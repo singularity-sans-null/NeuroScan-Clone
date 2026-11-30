@@ -12,3 +12,10 @@ saved_models/last_unet.pth
 streamlit_app/__pycache__
 saved_models/*.pth
 utils/__pycache__/
+# Python bytecode
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Large screen recordings (exceed GitHub 100 MB limit)
+IMAGES/*.mp4

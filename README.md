@@ -24,20 +24,27 @@ The system provides an intuitive interface that can be used by students, researc
 
 ## Features
 
-* Brain MRI Tumor Classification
-*  Four-Class Tumor Detection
+**Analysis**
+* Four-class tumor classification (Glioma, Meningioma, Pituitary, No Tumor) with EfficientNet-B0
+* Confidence grading (high / moderate / low): close calls, including the glioma-vs-meningioma pair the model confuses most, are flagged for review
+* Grad-CAM and Grad-CAM++ explainability, plus a side-by-side explanation for the runner-up class
+* U-Net tumor segmentation, cross-checked against the classifier (disagreements are flagged)
+* A screen that flags uploads that don't look like a brain MRI before analysis
 
-  * Glioma
-  * Meningioma
-  * Pituitary Tumor
-  * No Tumor
-*  Prediction Confidence Scores
-*  Grad-CAM Explainability
-*  U-Net Tumor Segmentation
-*  Tumor Mask Visualization
-*  Interactive Streamlit Web Interface
-*  GPU (CUDA) Support
-*  CPU Compatibility
+**Workflows**
+* Single patient, batch (one PDF per patient, ZIP with a CSV summary), 3D volumetric and longitudinal comparison modes
+* DICOM input: patient details from the header, scanner-position slice ordering, and real spacing for volumes in mL
+* Clinician review: confirm or override the finding, adjust or replace the mask, sign off, and export a feedback package (image, masks, review.json) for retraining
+* 3D export: tumor and brain surfaces as STL/OBJ, masks and MRI as NIfTI
+* Session history to reopen earlier results, and a clear button in every mode
+
+**Reports**
+* PDF with patient details, findings, confidence level, class probabilities, the four images, a clinician sign-off block, model and weights versions, and "Page X of Y"
+
+**Engineering**
+* All processing happens in memory, so users of a hosted app never share files
+* Results are cached by image content, so re-running a scan skips the models
+* Unit and end-to-end tests (`pytest`) with GitHub Actions CI
 
 ---
 
@@ -673,3 +680,15 @@ ModuleNotFoundError: No module named 'classifier'
 because the project uses package-based imports.
 
 Always execute modules using the `python -m` syntax from the project root.
+
+---
+
+## Running the tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest tests -q
+```
+
+The model tests run when the weights are in `saved_models/`, or when
+`NEUROSCAN_MODEL_TESTS=1` is set (which downloads them from the Hugging Face Hub).

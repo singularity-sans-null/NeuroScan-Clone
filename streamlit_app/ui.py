@@ -323,7 +323,7 @@ def _logo(logo_b64):
     )
 
 
-def top_bar(logo_b64, device_label):
+def top_bar(logo_b64, device_label, version="1.0"):
     _render(f"""
 <div class="ns-header">
   <div class="ns-brand">
@@ -336,7 +336,7 @@ def top_bar(logo_b64, device_label):
   <div class="ns-header-meta">
     <span><span class="ns-dot"></span>Models ready</span>
     <span>Device: {_esc(device_label)}</span>
-    <span>v1.0</span>
+    <span>v{_esc(version)}</span>
   </div>
 </div>
 """)
@@ -550,10 +550,10 @@ def spec_grid(items):
     _render(f'<div class="ns-spec">{"".join(parts)}</div>')
 
 
-def footer():
-    _render("""
+def footer(version="1.0"):
+    _render(f"""
 <div class="ns-footer">
-  <div>NeuroScan v1.0. Brain tumor classification, segmentation and explainability.</div>
+  <div>NeuroScan v{_esc(version)}. Brain tumor classification, segmentation and explainability.</div>
   <div>PyTorch, EfficientNet-B0, U-Net, Grad-CAM, Streamlit</div>
 </div>
 """)

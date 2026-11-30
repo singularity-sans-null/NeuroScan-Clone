@@ -1,0 +1,4 @@
+# Test dependencies (on top of streamlit_app/requirements.txt)
+-r streamlit_app/requirements.txt
+pytest==9.2.0
+pypdf==7.2.0

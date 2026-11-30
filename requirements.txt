@@ -37,3 +37,7 @@ plotly>=5.0.0
 scikit-image>=0.22.0
 # Model weights download (hosted deployment)
 huggingface_hub
+
+# DICOM input and NIfTI export
+pydicom==3.0.2
+nibabel==5.5.0

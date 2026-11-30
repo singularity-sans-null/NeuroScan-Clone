@@ -1,0 +1,35 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            streamlit_app/requirements.txt
+            requirements-dev.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Compile
+        run: python -m compileall -q streamlit_app classifier segmentation
+
+      # Fast tests: core logic, DICOM, exports, PDF. Model tests skip unless
+      # NEUROSCAN_MODEL_TESTS=1, which downloads the weights from Hugging Face
+      # (set the HF_TOKEN secret if that repo is private).
+      - name: Run tests
+        env:
+          NEUROSCAN_MODEL_TESTS: ${{ vars.NEUROSCAN_MODEL_TESTS }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python -m pytest tests -q
